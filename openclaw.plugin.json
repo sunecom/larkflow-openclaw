@@ -14,6 +14,19 @@
         "type": "string",
         "description": "Feishu chat ID for approval notifications"
       },
+      "feishuAppId": {
+        "type": "string",
+        "description": "Feishu app ID (from Feishu Open Platform → app credentials)"
+      },
+      "feishuAppSecret": {
+        "type": "string",
+        "description": "Feishu app secret (from Feishu Open Platform → app credentials)"
+      },
+      "pollInterval": {
+        "type": "number",
+        "description": "Minutes between polling pending approvals (0 = disabled)",
+        "default": 15
+      },
       "rules": {
         "type": "array",
         "description": "Auto-approval/rejection rules (ordered, first match wins)",
