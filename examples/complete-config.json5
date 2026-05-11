@@ -1,0 +1,78 @@
+// Example LarkFlow config — copy and adapt to ~/.openclaw/openclaw.json
+{
+  plugins: {
+    entries: {
+      larkflow: {
+        enabled: true,
+        config: {
+          feishuChatId: "oc_your_feishu_chat_id_here",
+          notifyOnAction: true,
+          rules: [
+            // ────────── Finance ──────────
+            {
+              name: "小额报销自动通过",
+              priority: 1,
+              match: { titleContains: ["报销", "expense"], amountMax: 5000 },
+              action: "auto_approve",
+              reason: "报销≤¥5000秒批",
+            },
+            {
+              name: "中额报销AI审核",
+              priority: 2,
+              match: { titleContains: ["报销", "expense"], amountMin: 5000, amountMax: 20000 },
+              action: "ai_decide",
+            },
+            {
+              name: "大额报销转财务总监",
+              priority: 3,
+              match: { titleContains: ["报销", "expense"], amountMin: 20000 },
+              action: "forward",
+              forwardTo: "ou_finance_director_open_id",
+              reason: ">¥20000 需财务总监审批",
+            },
+
+            // ────────── Leave ──────────
+            {
+              name: "短假自动通过",
+              priority: 10,
+              match: { titleContains: ["请假", "休假", "leave", "vacation"], amountMax: 3 },
+              action: "auto_approve",
+              reason: "≤3天假期自动通过",
+            },
+            {
+              name: "长假AI审核",
+              priority: 11,
+              match: { titleContains: ["请假", "休假", "leave", "vacation"], amountMin: 3 },
+              action: "ai_decide",
+              reason: ">3天假期需AI审核",
+            },
+
+            // ────────── Procurement ──────────
+            {
+              name: "小额采购快速通过",
+              priority: 20,
+              match: { titleContains: ["采购", "purchase"], amountMax: 10000 },
+              action: "auto_approve",
+              reason: "采购≤¥10000快速通道",
+            },
+            {
+              name: "大额采购AI审核",
+              priority: 21,
+              match: { titleContains: ["采购", "purchase"], amountMin: 10000 },
+              action: "ai_decide",
+            },
+
+            // ────────── Default ──────────
+            {
+              name: "兜底规则：通知",
+              priority: 999,
+              match: {},
+              action: "notify_only",
+              reason: "无匹配规则，通知人工处理",
+            },
+          ],
+        },
+      },
+    },
+  },
+}

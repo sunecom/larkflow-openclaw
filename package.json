@@ -1,0 +1,25 @@
+{
+  "name": "larkflow",
+  "version": "0.1.0",
+  "description": "🤖 LarkFlow - Feishu approval workflow automation powered by OpenClaw",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run"
+  },
+  "keywords": ["openclaw", "feishu", "lark", "approval", "workflow", "automation"],
+  "license": "MIT",
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "openclaw": "latest"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "larkflow",
+  "name": "LarkFlow",
+  "description": "Feishu approval workflow automation — auto-approve, AI-decide, notify via OpenClaw hooks",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "approvalWebhook": {
+        "type": "string",
+        "description": "Feishu approval event webhook URL (from Feishu admin → approval → webhook)"
+      },
+      "feishuChatId": {
+        "type": "string",
+        "description": "Feishu chat ID for approval notifications"
+      },
+      "rules": {
+        "type": "array",
+        "description": "Auto-approval/rejection rules (ordered, first match wins)",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "description": "Rule name for logging" },
+            "priority": { "type": "number", "description": "Rule priority (lower = higher)" },
+            "match": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "approvalType": {
+                  "type": "string",
+                  "description": "Feishu approval code/type to match"
+                },
+                "titleContains": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Approval title contains any of these keywords"
+                },
+                "amountMax": {
+                  "type": "number",
+                  "description": "Match approvals with amount ≤ this value"
+                },
+                "amountMin": {
+                  "type": "number",
+                  "description": "Match approvals with amount ≥ this value"
+                },
+                "applicantIds": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Feishu user open_ids of applicants"
+                }
+              }
+            },
+            "action": {
+              "type": "string",
+              "enum": ["auto_approve", "auto_reject", "ai_decide", "notify_only", "forward"],
+              "description": "Action when rule matches"
+            },
+            "forwardTo": {
+              "type": "string",
+              "description": "Feishu user open_id to forward to (when action=forward)"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Reason text for auto actions"
+            }
+          },
+          "required": ["name", "match", "action"]
+        }
+      },
+      "aiDecidePrompt": {
+        "type": "string",
+        "description": "Custom prompt for AI decision mode",
+        "default": "You are an approval assistant. Analyze this approval request and decide: approve or reject? Consider company policy, budget limits, and reasonableness. Reply with only: APPROVE or REJECT plus one-line reason."
+      },
+      "notifyOnAction": {
+        "type": "boolean",
+        "description": "Send notification when auto-action is taken",
+        "default": true
+      }
+    },
+    "required": ["feishuChatId"]
+  }
+}
