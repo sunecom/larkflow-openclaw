@@ -194,6 +194,10 @@ openclaw gateway --plugins ./dist
 
 ---
 
+> 🚀 Powered by [AiToMoney Team](https://github.com/sunecom) | Check out our **GEO ToolKit** → [geo.aitomoney.online](https://geo.aitomoney.online)
+
+---
+
 ## License
 
 MIT — Free as a lobster in the ocean. 🦞
